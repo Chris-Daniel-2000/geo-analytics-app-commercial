@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="Danny" content="Old Analytics Application">
+    <meta name="description" content="This application analyzes coordinates and provides the most visited places in the coordinates based on the company’s old analytics method.">
+    <title>Old Analytics</title>
+    <link rel="stylesheet" href="{% static 'old_analytics.css' %}">
+    <style>
+        /* Extra styling for error messages */
+        .error-message {
+            border: 1px solid #f5c2c7;
+            background-color: #f8d7da;
+            color: #842029;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body data-tab-active="{% if tab_active %}{{ tab_active }}{% else %}welcomeSection{% endif %}">
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <h1>📍 Call Data Analytics </h1>
+            <p>Analyze geographical coordinates to reveal the most visited places</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-button" data-tab="welcomeSection">🏠 Welcome</button>
+            <button class="tab-button" data-tab="processSection">🚀 Process</button>
+        </nav>
+
+        <!-- Welcome Section -->
+        <section class="tab-content" id="welcomeSection">
+            <h2>👋 Welcome</h2>
+            <p>
+                Welcome to the <strong>Skip Trace Analytics Hub</strong>.<br><br>
+                This tool helps you discover key patterns in geographical data, 
+                such as identifying frequently visited locations.<br><br>
+                Use the tabs above to upload your dataset and process it.
+            </p>
+        </section>
+
+        <!-- Process Section -->
+        <section class="tab-content" id="processSection">
+            <h2>🚀 Start Processing</h2>
+            <div class="process-area">
+                <!-- Upload Form -->
+                <form id="uploadForm" method="POST" enctype="multipart/form-data" action="{% url 'process_file' %}">
+                    {% csrf_token %}
+                    <div class="file-upload">
+                        <input type="file" id="fileInput" name="file" accept=".xlsx, .xls, .csv" required>
+                        <label for="fileInput" class="file-label">📂 Choose File</label>
+                        <p class="file-hint">Supported formats: .csv, .xls, .xlsx</p>
+                    </div>
+                    <button type="submit" id="processBtn" class="process-btn">🚀 Process File</button>
+                </form>
+
+                <!-- Powered Text -->
+                <div class="powered-text" id="poweredText" style="display:none;">⚡ Powered by Analytics Hub</div>
+
+                <!-- Results or Error -->
+                {% if analyzed_data %}
+                    {% if "Error:" in analyzed_data %}
+                        <div class="error-message">
+                            ⚠️ Check the file you uploaded — it might be the wrong format, empty, or contain too few records.<br>
+                            {{ analyzed_data|safe }}
+                        </div>
+                    {% else %}
+                        <div class="results">
+                            {% if download_link %}
+                                <a href="{{ download_link }}" class="download-btn">⬇️ Download Full Results</a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% else %}
+                    {% if tab_active == "processSection" %}
+                        <div class="error-message">
+                            ⚠️ Check the file you uploaded — it might be the wrong format, empty, or contain too few records.
+                        </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="analysis-footer">
+            <p>&copy; 2025 Analytics Hub | Designed with precision for professional data insights</p>
+            <p><a href="#">🔝 Back to Top</a></p>
+        </footer>
+
+    </div>
+
+    <!-- Tab Switcher Script -->
+    <script>
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const processBtn = document.getElementById("processBtn");
+        const poweredText = document.getElementById("poweredText");
+
+        // Get active tab from Django variable
+        const activeTabId = document.body.getAttribute('data-tab-active');
+
+        // Initialize tabs based on active tab
+        tabContents.forEach(content => content.classList.remove('active'));
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(activeTabId).classList.add('active');
+        document.querySelector(`.tab-button[data-tab="${activeTabId}"]`).classList.add('active');
+
+        // Tab switching
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                button.classList.add('active');
+                document.getElementById(button.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Rocket animation + show "Powered" text on submit
+        const form = document.getElementById("uploadForm");
+        form.addEventListener("submit", () => {
+            processBtn.classList.add("launching");
+            poweredText.style.display = "block";
+        });
+    </script>
+</body>
+</html>

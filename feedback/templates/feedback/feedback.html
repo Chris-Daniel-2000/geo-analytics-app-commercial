@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback</title>
+</head>
+<body>
+    <h1>Feed Back List</h1>
+    <div class="feedbacks">
+        {% for feedback in feedbackslist %}
+            <div class="feedback">
+                <h2><a href="#"></a>{{feedback.title}}</h2>
+                <p>{{feedback.snippet}}</p>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

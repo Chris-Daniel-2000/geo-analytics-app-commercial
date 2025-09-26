@@ -1,0 +1,88 @@
+/* General styles */
+body {
+font-family: Arial, sans-serif;
+background: #f8fafc;
+margin: 0;
+padding: 0;
+color: #1e293b;
+}
+.header {
+text-align: center;
+padding: 3rem 1rem;
+background: linear-gradient(90deg, #2563eb, #1e40af);
+color: white;
+}
+.header h1 {
+margin: 0;
+font-size: 2.5rem;
+}
+.header p {
+margin-top: 0.5rem;
+font-size: 1.2rem;
+}
+.tabs {
+display: flex;
+justify-content: center;
+gap: 2rem;
+margin: 2rem 0;
+}
+.tab-button {
+background: none;
+border: none;
+font-size: 1.1rem;
+cursor: pointer;
+padding-bottom: 0.5rem;
+border-bottom: 2px solid transparent;
+transition: border 0.3s;
+}
+.tab-button.active {
+border-bottom: 2px solid #2563eb;
+font-weight: bold;
+}
+.tab-content {
+display: none;
+max-width: 900px;
+margin: 0 auto;
+padding: 2rem;
+background: white;
+border-radius: 12px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.tab-content.active {
+display: block;
+}
+
+/* Analysis cards */
+.analysis-list {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 1.5rem;
+margin-top: 1.5rem;
+}
+.analysis-card {
+background: #f9fafb;
+border: 1px solid #e2e8f0;
+border-radius: 10px;
+padding: 1.5rem;
+text-align: center;
+cursor: pointer;
+transition: all 0.3s;
+}
+.analysis-card:hover {
+background: #f1f5f9;
+transform: translateY(-5px);
+box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+.analysis-card h3 {
+margin: 0;
+font-size: 1.1rem;
+}
+.analysis-footer {
+text-align: center;
+margin-top: 2rem;
+padding: 1rem;
+}
+.analysis-footer a {
+color: #2563eb;
+text-decoration: none;
+}

@@ -1,0 +1,240 @@
+/* General styles */
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    margin: 0;
+    padding: 0;
+    color: #1e293b;
+}
+
+.header {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: linear-gradient(90deg, #2563eb, #1e40af);
+    color: white;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+.header p {
+    margin-top: 0.5rem;
+    font-size: 1.2rem;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid transparent;
+    transition: border 0.3s, font-weight 0.3s;
+}
+
+.tab-button.active {
+    border-bottom: 2px solid #2563eb;
+    font-weight: bold;
+}
+
+.tab-content {
+    display: none;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Process Button */
+.process-area {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+#processBtn {
+    background: linear-gradient(90deg, #2563eb, #1e40af);
+    border: none;
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#processBtn:hover {
+    background: linear-gradient(90deg, #1e40af, #2563eb);
+}
+
+/* Rocket Animation */
+#processBtn.launching {
+    animation: bounce 0.6s infinite;
+}
+
+#processBtn.launching::after {
+    content: "🔥";
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    animation: fire 0.3s infinite alternate;
+}
+
+/* Powered by text */
+.powered-text {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #64748b;
+    display: none;
+}
+
+/* File upload area */
+.file-upload {
+    margin: 20px 0;
+    padding: 30px;
+    border: 2px dashed #007BFF;
+    border-radius: 12px;
+    background-color: #f9fbff;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+.file-upload:hover {
+    background-color: #eef6ff;
+    border-color: #0056b3;
+}
+.file-upload input[type="file"] {
+    display: none; /* hide default */
+}
+.file-label {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #007BFF;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.file-label:hover {
+    background-color: #0056b3;
+}
+.file-hint {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* Process button */
+.process-btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #28a745, #218838);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.process-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Download button */
+.download-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 25px;
+    background-color: #ffc107;
+    color: #212529;
+    font-weight: bold;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+.download-btn:hover {
+    background-color: #e0a800;
+}
+
+/* Results display */
+.results {
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background-color: #fff;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Powered text */
+.powered-text {
+    display: none;
+    margin-top: 10px;
+    font-style: italic;
+    color: #666;
+}
+
+
+/* Footer */
+.analysis-footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+}
+
+.analysis-footer a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.powered-text {
+    display: none; /* initially hidden, JS will show */
+    font-size: 3rem; /* big */
+    font-weight: 900; /* bold */
+    text-align: center;
+    background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700); /* golden gradient */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 2px 2px 12px rgba(0,0,0,0.6); /* depth shadow */
+    margin: 20px 0;
+    font-family: 'Roboto', 'Arial', sans-serif;
+    animation: pulseBars 2s infinite alternate;
+}
+
+/* Small "statistical" effect: pseudo bar chart pulsing behind text */
+@keyframes pulseBars {
+    0% { letter-spacing: 1px; transform: scale(1); }
+    50% { letter-spacing: 3px; transform: scale(1.05); }
+    100% { letter-spacing: 1px; transform: scale(1); }
+}
+
+/* Animations */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes fire {
+    0% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+    100% { transform: translateX(-50%) scale(1.3); opacity: 0.4; }
+}
